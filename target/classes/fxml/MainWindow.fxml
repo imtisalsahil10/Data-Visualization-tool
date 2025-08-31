@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.datavisualization.controller.MainController">
+    
+    <!-- Top Menu Bar -->
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Import CSV" onAction="#importCSV"/>
+                <MenuItem text="Import Excel" onAction="#importExcel"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Export Chart" onAction="#exportChart"/>
+                <MenuItem text="Export Data" onAction="#exportData"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#exit"/>
+            </Menu>
+            <Menu text="Data">
+                <MenuItem text="Load Sample Data" onAction="#loadSampleData"/>
+                <MenuItem text="Clear All Data" onAction="#clearData"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    
+    <!-- Left Panel - Data Input -->
+    <left>
+        <VBox spacing="10" styleClass="left-panel">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- Data Table Section -->
+            <Label text="Data Input" styleClass="section-header"/>
+            <TableView fx:id="dataTable" VBox.vgrow="ALWAYS" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="labelColumn" text="Label" prefWidth="120"/>
+                    <TableColumn fx:id="valueColumn" text="Value" prefWidth="80"/>
+                    <TableColumn fx:id="categoryColumn" text="Category" prefWidth="100"/>
+                </columns>
+            </TableView>
+            
+            <!-- Data Control Buttons -->
+            <HBox spacing="5">
+                <Button fx:id="addRowButton" text="Add Row" styleClass="control-button"/>
+                <Button fx:id="removeRowButton" text="Remove Row" styleClass="control-button"/>
+                <Button fx:id="clearDataButton" text="Clear Data" styleClass="control-button"/>
+            </HBox>
+            
+            <Button fx:id="loadSampleButton" text="Load Sample Data" styleClass="control-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <!-- Center Panel - Chart Display -->
+    <center>
+        <VBox spacing="10" styleClass="center-panel">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- Chart Controls -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Chart Type:"/>
+                <ComboBox fx:id="chartTypeComboBox" prefWidth="120"/>
+                <Label text="Title:"/>
+                <TextField fx:id="titleTextField" promptText="Chart Title" prefWidth="150"/>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="X-Axis:"/>
+                <TextField fx:id="xAxisTextField" promptText="X Axis Label" prefWidth="120"/>
+                <Label text="Y-Axis:"/>
+                <TextField fx:id="yAxisTextField" promptText="Y Axis Label" prefWidth="120"/>
+                <Button fx:id="exportButton" text="Export Chart" styleClass="control-button"/>
+            </HBox>
+            
+            <!-- Chart Display Area -->
+            <VBox fx:id="chartContainer" styleClass="chart-container" VBox.vgrow="ALWAYS">
+                <Label text="No data available. Add data or load sample data to create a chart." 
+                       styleClass="placeholder-text"/>
+            </VBox>
+        </VBox>
+    </center>
+    
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox styleClass="status-bar">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
